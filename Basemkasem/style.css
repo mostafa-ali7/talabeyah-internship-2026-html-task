@@ -1,0 +1,13 @@
+body {
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.intro-section {
+    text-align: center;
+    padding: 20px;
+    background-color: #f8fafc;
+}
+
+.intro-section p {
+    color: #475569;
+}
