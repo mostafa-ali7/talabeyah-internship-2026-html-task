@@ -11,3 +11,25 @@ body {
 .intro-section p {
     color: #475569;
 }
+
+.features-container {
+    display: flex;
+    margin: 70px;
+    justify-content: center;
+}
+
+.features-container .feature-item {
+    border: 1px #e7edf3 solid;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 5px;
+    flex: 1;
+}
+
+.features-container .feature-logo i {
+    border-radius: 8px;
+    padding: 15px;
+    background-color:#e7eaf7;
+    color:#4f46e5
+    
+}
