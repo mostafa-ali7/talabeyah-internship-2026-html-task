@@ -1,0 +1,15 @@
+/* Main styles */
+
+@import url("./partials/_variables.css");
+@import url("./partials/_reset.css");
+
+/* ----------------------------------------
+   Utilities
+---------------------------------------- */
+
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: var(--container-pad);
+}
