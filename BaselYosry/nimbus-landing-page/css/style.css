@@ -37,6 +37,11 @@
     padding: 8px 18px;
 }
 
+.btn--hero {
+    padding: 14px 28px;
+    font-size: 16px;
+}
+
 /* ----------------------------------------
    Logo
 ---------------------------------------- */
@@ -61,6 +66,10 @@
     font-size: 18px;
     font-weight: 700;
     color: var(--color-navy);
+}
+
+.logo--footer .logo__text {
+    color: #fff;
 }
 
 /* ----------------------------------------
@@ -100,8 +109,9 @@
 ---------------------------------------- */
 
 .hero {
-    padding: 80px 0 50px;
+    padding: 80px 0 60px;
     text-align: center;
+    background-color: #f8fafc;
 }
 
 .hero__content {
@@ -124,7 +134,81 @@
     line-height: 1.5;
 }
 
-.btn--hero {
-    padding: 14px 28px;
+/* ----------------------------------------
+   Features
+---------------------------------------- */
+
+.features {
+    padding: 40px 0 70px;
+    background-color: #f8fafc;
+}
+
+.features__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+}
+
+.feature-card {
+    background-color: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.feature-card__icon {
+    width: 40px;
+    height: 40px;
+    background-color: #eef0ff;
+    color: var(--color-primary);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
     font-size: 16px;
+}
+
+.feature-card__title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-navy);
+    margin-bottom: 8px;
+}
+
+.feature-card__text {
+    font-size: 15px;
+    color: var(--color-muted);
+    line-height: 1.5;
+}
+
+/* ----------------------------------------
+   Footer
+---------------------------------------- */
+
+.footer {
+    background-color: #0b1220;
+    padding: 28px 0;
+}
+
+.footer__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.footer__legal {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.footer__legal a {
+    color: #94a3b8;
+}
+
+.footer__legal a:hover {
+    color: #fff;
 }
