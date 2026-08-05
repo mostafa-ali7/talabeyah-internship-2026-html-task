@@ -1,0 +1,22 @@
+/* CSS variables */
+
+:root {
+    /* Colors */
+    --color-primary: #5850ca;
+    --color-primary-hover: #4740b0;
+    --color-navy: #0f172a;
+    --color-text: #1e293b;
+    --color-muted: #64748b;
+    --color-border: #e5e7eb;
+    --color-page: #ffffff;
+    --color-section: #f8fafc;
+
+    /* Typography */
+    --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-size-base: 1rem;
+    --line-height-body: 1.6;
+
+    /* Layout */
+    --container-width: 960px;
+    --container-pad: 2rem;
+}
