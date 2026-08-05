@@ -4,6 +4,7 @@
   --secondary-color: #778190;
   --primary-bg-color: #4f46e5;
   --secondary-bg-color: #eef2ff;
+  --navbar-border: #eff3f7;
 }
 
 * {
@@ -20,24 +21,25 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-left: 100px;
-    padding-right: 100px;
-    border-bottom: 1px solid #eff3f7;
-    height: 10vh;
+    padding-left: 6rem;
+    padding-right: 6rem;
+    border-bottom: 1px solid var(--navbar-border);
+    min-height: 5rem;
 }
 .header-main {
     display: flex;
-    width: 80%;
+    flex: 1;
     justify-content: space-between;
     align-items: center;
 }
-.header-main__items {
+.header__nav {
     list-style-type: none;
     display: flex;
 }
-.header-main__items > li {
-    margin-right: 20px;
+.header__nav > li > a {
+    margin-right: 1.5rem;
     color: var(--secondary-color);
+    text-decoration: none;
 }
 .header-button {
     width: 10%;
@@ -48,12 +50,19 @@ body {
 }
 .header-main__logo > h3 {
     color: var(--primary-color);
-    margin-left: 5px;
+    margin-left: 0.5rem;
 }
-img {
-    width: 30px;
-    height: 30px;
+.logo-avatar {
+    width: 2rem;
+    min-width: 2rem;
+    height: 2rem;
     border-radius: 8px;
+    overflow: hidden;
+}
+.logo-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 button {
@@ -62,61 +71,59 @@ button {
     color: white;
     background-color: var(--primary-bg-color);
     cursor: pointer;
-    padding: 5px 15px;
+    padding: 0.5rem 1rem;
     border-radius: 5px;
     white-space: nowrap;
 }
 
-/* Section */
-.firstsection {
+/* Hero Section */
+.hero {
     min-height: 40vh;
-    padding: 40px 0;
+    padding: 4rem 0;
     display: flex;
     justify-content: center;
     align-items: center;
     background-color: #f8fafc;
 }
-.firstsection-contect {
+.hero-contect {
     width: 30%;
     text-align: center;
 }
-.firstsection-contect button {
-    padding: 10px 30px;
+.hero-contect button {
+    padding: 0.75rem 2rem;
 }
-.firstsection-contect__text > p {
+.hero-contect__text > p {
     color: var(--secondary-color);
 }
-.firstsection-contect__text > p:first-of-type {
+.hero-contect__text > p:first-of-type {
     margin-top: 12px;
 }
-.firstsection-contect__text > p:last-of-type {
+.hero-contect__text > p:last-of-type {
     margin-bottom: 12px;
 }
-.firstsection-contect__text > h1 {
+.hero-contect__text > h1 {
     color: var(--primary-color);
     font-size: 38px;
 }
-.firstsection-contect__button {
+.hero-contect__button {
     font-size: 18px;
 }
 
-/* secondsection */
-.secondsection {
-    min-height: 40vh;
+/* section */
+.section {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     align-items: center;
-    padding-left: 100px;
-    padding-right: 100px;
-    gap: 5%;
+    padding: 2.9rem 6rem;
+    gap: 2rem;
 }
-.secondsection-card {
-    padding: 40px 15px;
+.section-card {
+    padding: 2.5rem 0.9375rem;
     border: solid 2px #eef2f6;
     border-radius: 7px;
     box-shadow: 5px 5px 2.5px 0px rgba(0,0,0,0.75);
 }
-.secondsection-card__logo {
+.section-card__logo {
     width: 40px;
     height: 50px;
     background-color: var(--secondary-bg-color);
@@ -126,18 +133,18 @@ button {
     justify-content: center;
     border-radius: 6px;
 }
-.secondsection-card__logo > i {
+.section-card__logo > i {
     font-size: 27px;
 }
-.secondsection-card__text {
+.section-card__text {
     width: 65%;
 }
-.secondsection-card__header {
+.section-card__header {
     margin: 12px 0px;
     color: var(--primary-color);
     font-size: 18px;
 }
-.secondsection-card__body {
+.section-card__body {
     color: var(--secondary-color);
 }
 
@@ -148,7 +155,7 @@ footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 10vh;
+    min-height: 5rem;
     background-color: #0f172a;
 }
 .footer__logo {
@@ -170,24 +177,24 @@ footer {
 
 /* Media */
 @media screen and (max-width: 850px) {
-    .header, footer, .secondsection {
-        padding-left: 30px;
-        padding-right: 30px;
+    .header, footer, .section {
+        padding-left: 2rem;
+        padding-right: 2rem;
     }
 
-    .firstsection-contect {
+    .hero-contect {
         width: 80%;
     }
 
-    .secondsection {
+    .section {
         grid-template-columns: repeat(2, 1fr);
-        gap: 20px; 
-        padding: 30px 100px;
+        gap: 1.5rem;
+        padding: 4rem 2rem;
     }
 }
 
 @media screen and (max-width: 600px) {
-    .secondsection {
+    .section {
         grid-template-columns: 1fr;
     }
     .header-button {
