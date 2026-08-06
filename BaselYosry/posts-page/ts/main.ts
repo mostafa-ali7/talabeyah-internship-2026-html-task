@@ -7,9 +7,11 @@ interface Post {
 
 const POSTS_API_URL = "https://jsonplaceholder.typicode.com/posts";
 const POSTS_PER_PAGE = 10;
+const SEARCH_DEBOUNCE_MS = 300;
 
 const postsContainerElement = document.querySelector<HTMLElement>(".posts-page__content");
 const actionsContainerElement = document.querySelector<HTMLElement>(".posts-page__actions");
+const searchInputElement = document.querySelector<HTMLInputElement>(".posts-page__search-input");
 
 if (!postsContainerElement) {
     throw new Error("Posts container not found.");
@@ -19,13 +21,20 @@ if (!actionsContainerElement) {
     throw new Error("Posts actions container not found.");
 }
 
+if (!searchInputElement) {
+    throw new Error("Posts search input not found.");
+}
+
 const postsContainer = postsContainerElement;
 const actionsContainer = actionsContainerElement;
+const searchInput = searchInputElement;
 
 let currentPage = 1;
 let hasMorePosts = true;
 let isLoadingMore = false;
 let loadMoreButton: HTMLButtonElement | null = null;
+let searchDebounceTimer: number | null = null;
+let activeRequestId = 0;
 
 function renderLoading(container: HTMLElement): void {
     const loadingState = document.createElement("div");
@@ -77,6 +86,13 @@ function renderError(container: HTMLElement): void {
     retryButton.className = "posts-page__retry-button";
     retryButton.textContent = "Retry";
     retryButton.addEventListener("click", () => {
+        const searchTerm = searchInput.value.trim();
+
+        if (searchTerm.length > 0) {
+            void searchPosts(searchTerm);
+            return;
+        }
+
         void loadInitialPosts();
     });
 
@@ -107,6 +123,15 @@ function renderPosts(container: HTMLElement, posts: Post[], shouldAppend: boolea
     }
 }
 
+function renderNoSearchResults(container: HTMLElement, searchTerm: string): void {
+    const emptyState = document.createElement("p");
+    emptyState.className = "posts-page__empty-state";
+    emptyState.textContent = `No posts found for "${searchTerm}".`;
+
+    container.innerHTML = "";
+    container.appendChild(emptyState);
+}
+
 async function fetchPosts(page: number, limit: number): Promise<Post[]> {
     const response = await fetch(`${POSTS_API_URL}?_page=${page}&_limit=${limit}`);
 
@@ -116,6 +141,36 @@ async function fetchPosts(page: number, limit: number): Promise<Post[]> {
 
     const posts: Post[] = await response.json();
     return posts;
+}
+
+async function fetchAllPosts(): Promise<Post[]> {
+    const response = await fetch(POSTS_API_URL);
+
+    if (!response.ok) {
+        throw new Error("Network response was not successful.");
+    }
+
+    const posts: Post[] = await response.json();
+    return posts;
+}
+
+function filterPostsByTerm(posts: Post[], searchTerm: string): Post[] {
+    const normalizedSearchTerm = searchTerm.toLowerCase();
+
+    return posts.filter((post) => {
+        const titleMatches = post.title.toLowerCase().includes(normalizedSearchTerm);
+        const bodyMatches = post.body.toLowerCase().includes(normalizedSearchTerm);
+        return titleMatches || bodyMatches;
+    });
+}
+
+function getNextRequestId(): number {
+    activeRequestId += 1;
+    return activeRequestId;
+}
+
+function isSearchActive(): boolean {
+    return searchInput.value.trim().length > 0;
 }
 
 function getLoadMoreButton(): HTMLButtonElement {
@@ -135,7 +190,7 @@ function getLoadMoreButton(): HTMLButtonElement {
 function renderLoadMoreButton(): void {
     actionsContainer.innerHTML = "";
 
-    if (!hasMorePosts) {
+    if (!hasMorePosts || isSearchActive()) {
         return;
     }
 
@@ -160,6 +215,7 @@ function setLoadMoreButtonLoading(loading: boolean): void {
 }
 
 async function loadInitialPosts(): Promise<void> {
+    const requestId = getNextRequestId();
     currentPage = 1;
     hasMorePosts = true;
     actionsContainer.innerHTML = "";
@@ -167,11 +223,20 @@ async function loadInitialPosts(): Promise<void> {
 
     try {
         const posts = await fetchPosts(currentPage, POSTS_PER_PAGE);
+
+        if (requestId !== activeRequestId) {
+            return;
+        }
+
         renderPosts(postsContainer, posts, false);
         hasMorePosts = posts.length === POSTS_PER_PAGE;
         currentPage += 1;
         renderLoadMoreButton();
     } catch (error) {
+        if (requestId !== activeRequestId) {
+            return;
+        }
+
         renderError(postsContainer);
         actionsContainer.innerHTML = "";
         console.error(error);
@@ -179,10 +244,11 @@ async function loadInitialPosts(): Promise<void> {
 }
 
 async function loadMorePosts(): Promise<void> {
-    if (!hasMorePosts || isLoadingMore) {
+    if (!hasMorePosts || isLoadingMore || isSearchActive()) {
         return;
     }
 
+    const requestId = getNextRequestId();
     isLoadingMore = true;
     actionsContainer.innerHTML = "";
     setLoadMoreButtonLoading(true);
@@ -190,6 +256,11 @@ async function loadMorePosts(): Promise<void> {
 
     try {
         const posts = await fetchPosts(currentPage, POSTS_PER_PAGE);
+
+        if (requestId !== activeRequestId) {
+            return;
+        }
+
         renderPosts(postsContainer, posts, true);
 
         hasMorePosts = posts.length === POSTS_PER_PAGE;
@@ -200,6 +271,10 @@ async function loadMorePosts(): Promise<void> {
 
         renderLoadMoreButton();
     } catch (error) {
+        if (requestId !== activeRequestId) {
+            return;
+        }
+
         setLoadMoreButtonLoading(false);
         actionsContainer.appendChild(getLoadMoreButton());
         showLoadMoreError();
@@ -208,5 +283,53 @@ async function loadMorePosts(): Promise<void> {
         isLoadingMore = false;
     }
 }
+
+async function searchPosts(searchTerm: string): Promise<void> {
+    const requestId = getNextRequestId();
+    actionsContainer.innerHTML = "";
+    hasMorePosts = false;
+    renderLoading(postsContainer);
+
+    try {
+        const posts = await fetchAllPosts();
+
+        if (requestId !== activeRequestId) {
+            return;
+        }
+
+        const filteredPosts = filterPostsByTerm(posts, searchTerm);
+
+        if (filteredPosts.length === 0) {
+            renderNoSearchResults(postsContainer, searchTerm);
+            return;
+        }
+
+        renderPosts(postsContainer, filteredPosts, false);
+    } catch (error) {
+        if (requestId !== activeRequestId) {
+            return;
+        }
+
+        renderError(postsContainer);
+        console.error(error);
+    }
+}
+
+searchInput.addEventListener("input", () => {
+    if (searchDebounceTimer !== null) {
+        window.clearTimeout(searchDebounceTimer);
+    }
+
+    searchDebounceTimer = window.setTimeout(() => {
+        const searchTerm = searchInput.value.trim();
+
+        if (searchTerm.length === 0) {
+            void loadInitialPosts();
+            return;
+        }
+
+        void searchPosts(searchTerm);
+    }, SEARCH_DEBOUNCE_MS);
+});
 
 void loadInitialPosts();
