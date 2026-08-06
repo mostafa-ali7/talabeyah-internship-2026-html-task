@@ -60,13 +60,20 @@
     padding-top: 0;
 }
 
+.posts-page__post-card:last-child {
+    padding-bottom: 0;
+}
+
 .posts-page__post-title {
     margin-bottom: 10px;
     font-size: 1.25rem;
     line-height: 1.4;
     text-transform: capitalize;
+    overflow-wrap: anywhere;
 }
 
 .posts-page__post-body {
     color: #334155;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
 }
