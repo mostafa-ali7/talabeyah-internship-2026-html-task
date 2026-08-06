@@ -1,0 +1,16 @@
+/* =====================
+   CSS Variables
+===================== */
+
+:root {
+    --background-color: #f8fafc;
+    --card-color: #ffffff;
+    --text-color: #1e293b;
+    --border-color: #e2e8f0;
+    --primary-color: #2563eb;
+
+    --container-width: 800px;
+    --container-padding: 20px;
+
+    --border-radius: 10px;
+}
