@@ -19,4 +19,9 @@
     .posts-page__post-title {
         font-size: 1.1rem;
     }
+
+    .posts-page__retry-button {
+        width: 100%;
+        text-align: center;
+    }
 }
