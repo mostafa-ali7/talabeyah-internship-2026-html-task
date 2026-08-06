@@ -6,11 +6,26 @@ interface Post {
 }
 
 const POSTS_API_URL = "https://jsonplaceholder.typicode.com/posts";
-const postsContainer = document.querySelector<HTMLElement>(".posts-page__content");
+const POSTS_PER_PAGE = 10;
 
-if (!postsContainer) {
+const postsContainerElement = document.querySelector<HTMLElement>(".posts-page__content");
+const actionsContainerElement = document.querySelector<HTMLElement>(".posts-page__actions");
+
+if (!postsContainerElement) {
     throw new Error("Posts container not found.");
 }
+
+if (!actionsContainerElement) {
+    throw new Error("Posts actions container not found.");
+}
+
+const postsContainer = postsContainerElement;
+const actionsContainer = actionsContainerElement;
+
+let currentPage = 1;
+let hasMorePosts = true;
+let isLoadingMore = false;
+let loadMoreButton: HTMLButtonElement | null = null;
 
 function renderLoading(container: HTMLElement): void {
     const loadingState = document.createElement("div");
@@ -62,7 +77,7 @@ function renderError(container: HTMLElement): void {
     retryButton.className = "posts-page__retry-button";
     retryButton.textContent = "Retry";
     retryButton.addEventListener("click", () => {
-        void loadPosts(container);
+        void loadInitialPosts();
     });
 
     container.innerHTML = "";
@@ -70,8 +85,10 @@ function renderError(container: HTMLElement): void {
     container.appendChild(errorState);
 }
 
-function renderPosts(container: HTMLElement, posts: Post[]): void {
-    container.innerHTML = "";
+function renderPosts(container: HTMLElement, posts: Post[], shouldAppend: boolean): void {
+    if (!shouldAppend) {
+        container.innerHTML = "";
+    }
 
     for (const post of posts) {
         const postArticle = document.createElement("article");
@@ -90,22 +107,106 @@ function renderPosts(container: HTMLElement, posts: Post[]): void {
     }
 }
 
-async function loadPosts(container: HTMLElement): Promise<void> {
-    renderLoading(container);
+async function fetchPosts(page: number, limit: number): Promise<Post[]> {
+    const response = await fetch(`${POSTS_API_URL}?_page=${page}&_limit=${limit}`);
+
+    if (!response.ok) {
+        throw new Error("Network response was not successful.");
+    }
+
+    const posts: Post[] = await response.json();
+    return posts;
+}
+
+function getLoadMoreButton(): HTMLButtonElement {
+    if (!loadMoreButton) {
+        loadMoreButton = document.createElement("button");
+        loadMoreButton.type = "button";
+        loadMoreButton.className = "posts-page__load-more-button";
+        loadMoreButton.textContent = "Load more";
+        loadMoreButton.addEventListener("click", () => {
+            void loadMorePosts();
+        });
+    }
+
+    return loadMoreButton;
+}
+
+function renderLoadMoreButton(): void {
+    actionsContainer.innerHTML = "";
+
+    if (!hasMorePosts) {
+        return;
+    }
+
+    const button = getLoadMoreButton();
+    button.disabled = false;
+    button.textContent = "Load more";
+    actionsContainer.appendChild(button);
+}
+
+function showLoadMoreError(): void {
+    const errorText = document.createElement("p");
+    errorText.className = "posts-page__actions-error";
+    errorText.textContent = "Could not load more posts. Please try again.";
+
+    actionsContainer.appendChild(errorText);
+}
+
+function setLoadMoreButtonLoading(loading: boolean): void {
+    const button = getLoadMoreButton();
+    button.disabled = loading;
+    button.textContent = loading ? "Loading..." : "Load more";
+}
+
+async function loadInitialPosts(): Promise<void> {
+    currentPage = 1;
+    hasMorePosts = true;
+    actionsContainer.innerHTML = "";
+    renderLoading(postsContainer);
 
     try {
-        const response = await fetch(POSTS_API_URL);
-
-        if (!response.ok) {
-            throw new Error("Network response was not successful.");
-        }
-
-        const posts: Post[] = await response.json();
-        renderPosts(container, posts);
+        const posts = await fetchPosts(currentPage, POSTS_PER_PAGE);
+        renderPosts(postsContainer, posts, false);
+        hasMorePosts = posts.length === POSTS_PER_PAGE;
+        currentPage += 1;
+        renderLoadMoreButton();
     } catch (error) {
-        renderError(container);
+        renderError(postsContainer);
+        actionsContainer.innerHTML = "";
         console.error(error);
     }
 }
 
-void loadPosts(postsContainer);
+async function loadMorePosts(): Promise<void> {
+    if (!hasMorePosts || isLoadingMore) {
+        return;
+    }
+
+    isLoadingMore = true;
+    actionsContainer.innerHTML = "";
+    setLoadMoreButtonLoading(true);
+    actionsContainer.appendChild(getLoadMoreButton());
+
+    try {
+        const posts = await fetchPosts(currentPage, POSTS_PER_PAGE);
+        renderPosts(postsContainer, posts, true);
+
+        hasMorePosts = posts.length === POSTS_PER_PAGE;
+
+        if (hasMorePosts) {
+            currentPage += 1;
+        }
+
+        renderLoadMoreButton();
+    } catch (error) {
+        setLoadMoreButtonLoading(false);
+        actionsContainer.appendChild(getLoadMoreButton());
+        showLoadMoreError();
+        console.error(error);
+    } finally {
+        isLoadingMore = false;
+    }
+}
+
+void loadInitialPosts();
