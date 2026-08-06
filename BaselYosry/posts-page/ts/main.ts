@@ -12,11 +12,21 @@ if (!postsContainer) {
 }
 
 function renderLoading(container: HTMLElement): void {
-    container.textContent = "Loading posts...";
+    const loadingText = document.createElement("p");
+    loadingText.className = "posts-page__status";
+    loadingText.textContent = "Loading posts...";
+
+    container.innerHTML = "";
+    container.appendChild(loadingText);
 }
 
 function renderError(container: HTMLElement): void {
-    container.textContent = "Failed to load posts.";
+    const errorText = document.createElement("p");
+    errorText.className = "posts-page__status posts-page__status--error";
+    errorText.textContent = "Failed to load posts.";
+
+    container.innerHTML = "";
+    container.appendChild(errorText);
 }
 
 function renderPosts(container: HTMLElement, posts: Post[]): void {

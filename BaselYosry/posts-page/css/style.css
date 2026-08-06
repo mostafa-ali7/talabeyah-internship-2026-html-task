@@ -36,6 +36,20 @@
     min-height: 300px;
 }
 
+.posts-page__status {
+    padding: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background-color: #f1f5f9;
+    color: #334155;
+}
+
+.posts-page__status--error {
+    border-color: #fecaca;
+    background-color: #fef2f2;
+    color: #b91c1c;
+}
+
 .posts-page__post-card {
     padding: 20px 0;
     border-top: 1px solid var(--border-color);
