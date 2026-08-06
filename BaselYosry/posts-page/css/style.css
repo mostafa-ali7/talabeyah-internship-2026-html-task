@@ -36,18 +36,104 @@
     min-height: 300px;
 }
 
-.posts-page__status {
-    padding: 16px;
-    border: 1px solid var(--border-color);
-    border-radius: var(--border-radius);
-    background-color: #f1f5f9;
-    color: #334155;
+/* =====================
+   Loading State
+===================== */
+
+.posts-page__loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
 }
 
-.posts-page__status--error {
-    border-color: #fecaca;
+.posts-page__spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #e2e8f0;
+    border-top-color: #4f46e5;
+    border-radius: 50%;
+    animation: posts-page-spin 0.9s linear infinite;
+}
+
+.posts-page__loading-text {
+    color: #64748b;
+}
+
+.posts-page__skeleton-list {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.posts-page__skeleton-line {
+    height: 10px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+    background-size: 200% 100%;
+    animation: posts-page-shimmer 1.3s linear infinite;
+}
+
+.posts-page__skeleton-line + .posts-page__skeleton-line {
+    margin-top: 14px;
+}
+
+.posts-page__skeleton-line:nth-child(1) {
+    width: 42%;
+}
+
+.posts-page__skeleton-line:nth-child(2) {
+    width: 88%;
+}
+
+.posts-page__skeleton-line:nth-child(3) {
+    width: 72%;
+}
+
+.posts-page__skeleton-line:nth-child(4) {
+    width: 82%;
+}
+
+/* =====================
+   Error State
+===================== */
+
+.posts-page__error-state {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.posts-page__error-card {
+    border: 1px solid #fecaca;
+    border-radius: var(--border-radius);
+    padding: 16px;
     background-color: #fef2f2;
+}
+
+.posts-page__error-title {
+    font-weight: 700;
     color: #b91c1c;
+    margin-bottom: 8px;
+}
+
+.posts-page__error-message {
+    color: #991b1b;
+    line-height: 1.6;
+}
+
+.posts-page__retry-button {
+    width: fit-content;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    background-color: #4f46e5;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.posts-page__retry-button:hover {
+    background-color: #4338ca;
 }
 
 .posts-page__post-card {
@@ -76,4 +162,20 @@
     color: #334155;
     line-height: 1.7;
     overflow-wrap: anywhere;
+}
+
+@keyframes posts-page-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes posts-page-shimmer {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
 }
