@@ -24,4 +24,9 @@
         width: 100%;
         text-align: center;
     }
+
+    .posts-page__load-more-button {
+        width: 100%;
+        text-align: center;
+    }
 }
