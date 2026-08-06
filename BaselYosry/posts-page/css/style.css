@@ -32,6 +32,28 @@
     margin-bottom: 30px;
 }
 
+.posts-page__search {
+    margin-bottom: 20px;
+}
+
+.posts-page__search-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.posts-page__search-input {
+    width: 100%;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.posts-page__search-input:focus {
+    outline: 2px solid #a5b4fc;
+    outline-offset: 1px;
+}
+
 .posts-page__content {
     min-height: 300px;
 }
@@ -162,6 +184,14 @@
 .posts-page__actions-error {
     margin-top: 10px;
     color: #b91c1c;
+}
+
+.posts-page__empty-state {
+    padding: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background-color: #f8fafc;
+    color: #475569;
 }
 
 .posts-page__post-card {
