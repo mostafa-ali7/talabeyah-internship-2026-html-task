@@ -5,6 +5,7 @@ interface Post {
     body: string;
 }
 
+const POSTS_API_URL = "https://jsonplaceholder.typicode.com/posts";
 const postsContainer = document.querySelector<HTMLElement>(".posts-page__content");
 
 if (!postsContainer) {
@@ -12,21 +13,61 @@ if (!postsContainer) {
 }
 
 function renderLoading(container: HTMLElement): void {
+    const loadingState = document.createElement("div");
+    loadingState.className = "posts-page__loading";
+
+    const spinner = document.createElement("div");
+    spinner.className = "posts-page__spinner";
+    spinner.setAttribute("aria-hidden", "true");
+
     const loadingText = document.createElement("p");
-    loadingText.className = "posts-page__status";
+    loadingText.className = "posts-page__loading-text";
     loadingText.textContent = "Loading posts...";
 
+    const skeletonList = document.createElement("div");
+    skeletonList.className = "posts-page__skeleton-list";
+
+    for (let i = 0; i < 4; i++) {
+        const skeletonLine = document.createElement("div");
+        skeletonLine.className = "posts-page__skeleton-line";
+        skeletonList.appendChild(skeletonLine);
+    }
+
+    loadingState.append(spinner, loadingText, skeletonList);
+
     container.innerHTML = "";
-    container.appendChild(loadingText);
+    container.appendChild(loadingState);
 }
 
 function renderError(container: HTMLElement): void {
-    const errorText = document.createElement("p");
-    errorText.className = "posts-page__status posts-page__status--error";
-    errorText.textContent = "Failed to load posts.";
+    const errorState = document.createElement("div");
+    errorState.className = "posts-page__error-state";
+
+    const errorCard = document.createElement("div");
+    errorCard.className = "posts-page__error-card";
+    errorCard.setAttribute("role", "alert");
+
+    const errorTitle = document.createElement("p");
+    errorTitle.className = "posts-page__error-title";
+    errorTitle.textContent = "Something went wrong";
+
+    const errorMessage = document.createElement("p");
+    errorMessage.className = "posts-page__error-message";
+    errorMessage.textContent = "Failed to fetch posts. Please try again.";
+
+    errorCard.append(errorTitle, errorMessage);
+
+    const retryButton = document.createElement("button");
+    retryButton.type = "button";
+    retryButton.className = "posts-page__retry-button";
+    retryButton.textContent = "Retry";
+    retryButton.addEventListener("click", () => {
+        void loadPosts(container);
+    });
 
     container.innerHTML = "";
-    container.appendChild(errorText);
+    errorState.append(errorCard, retryButton);
+    container.appendChild(errorState);
 }
 
 function renderPosts(container: HTMLElement, posts: Post[]): void {
@@ -53,7 +94,7 @@ async function loadPosts(container: HTMLElement): Promise<void> {
     renderLoading(container);
 
     try {
-        const response = await fetch("https://jsonplaceholder.typicode.com/posts");
+        const response = await fetch(POSTS_API_URL);
 
         if (!response.ok) {
             throw new Error("Network response was not successful.");
