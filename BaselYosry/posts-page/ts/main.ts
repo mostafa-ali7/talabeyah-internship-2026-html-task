@@ -38,3 +38,23 @@ function renderPosts(container: HTMLElement, posts: Post[]): void {
         container.appendChild(postArticle);
     }
 }
+
+async function loadPosts(container: HTMLElement): Promise<void> {
+    renderLoading(container);
+
+    try {
+        const response = await fetch("https://jsonplaceholder.typicode.com/posts");
+
+        if (!response.ok) {
+            throw new Error("Network response was not successful.");
+        }
+
+        const posts: Post[] = await response.json();
+        renderPosts(container, posts);
+    } catch (error) {
+        renderError(container);
+        console.error(error);
+    }
+}
+
+void loadPosts(postsContainer);
