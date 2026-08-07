@@ -1,0 +1,37 @@
+* {
+    padding: 0px;
+    margin: 0px;
+}
+
+.cart {
+    width: 50%;
+    margin-inline: auto;
+    min-height: 40rem;
+    border: 1px solid rgb(207, 199, 199);
+    border-radius: 0.5rem;
+    margin-block: 10px;
+
+}
+
+.cart-header {
+    background-color: rgb(207, 199, 199);
+    padding: 1rem 1.5rem;
+}
+
+.selection-items__item {
+    margin-inline: 1.5rem;
+    padding-block: 10px;
+    border-bottom: 1px solid rgb(207, 199, 199);
+}
+
+.selection-items__item:last-child {
+    border-bottom: 0px;
+}
+
+.selection-items__item p {
+    color: rgb(207, 199, 199);
+}
+
+#section-items {
+    padding: 1rem 2rem;
+}
