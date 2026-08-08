@@ -1,0 +1,51 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    max-height: 50dvh;
+}
+
+.posts-area {
+    width: 35%;
+    margin: 8rem;
+    
+}
+
+.posts-area__header {
+    padding: 1rem 2rem;
+    background-color: #f8fafc;
+    border-top: 1px #e9eef4 solid;
+    border-right: 1px #e9eef4 solid;
+    border-left: 1px #e9eef4 solid;
+    border-top-right-radius: 16px;
+    border-top-left-radius: 16px;
+    font-weight: bold;
+    font-size: x-large;
+}
+
+.posts-area__body {
+    border: 2px #e9eef4 solid;
+    border-bottom-right-radius: 16px;
+    border-bottom-left-radius: 16px;
+    height: 60dvh;
+    overflow-y: auto;
+}
+.post {
+    margin: 1rem auto;
+    width: 85%;
+}
+.post__title {
+    margin-bottom: 8px;
+}
+
+.post__body {
+    margin-bottom: 24px;
+}
+
+.post__breakline {
+    color: #eff4fd;
+}
