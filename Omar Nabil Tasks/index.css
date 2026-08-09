@@ -9,7 +9,7 @@
     border: 1px solid #ced1d5;
     border-radius: 0.5rem;
     margin-block: 10px;
-
+    overflow: hidden;
 }
 .card-title {
     background-color: #ced1d5;
