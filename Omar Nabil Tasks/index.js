@@ -22,9 +22,7 @@ async function getUserData() {
                     </div>
                 </div>`;
     try {
-        // await new Promise(resolve => setTimeout(resolve, 2000)); test loader
         const res = await fetch('https://jsonplaceholder.typicode.com/posts');
-        // const res = await fetch('https://jsonplaceholder.typicode.com/'); // test req error
         if (!res.ok) {
             throw new Error(`Server Error : ${res.status}`);
         }
@@ -49,11 +47,11 @@ async function getUserData() {
     catch (err) {
         console.log(err);
         var errorTemplate = `<div class="section-items__error__container">
-                    <div class="section-items__error__cart">
-                        <div class="section-items__error__cart__icon">
+                    <div class="section-items__error__card">
+                        <div class="section-items__error__card__icon">
                                 <span>!</span>
                         </div>
-                        <div class="section-items__error__cart__text">
+                        <div class="section-items__error__card__text">
                             <h3>Something went wrong</h3>
                             <p>Failed to fetch posts.</p>
                             <p>please try again.</p>

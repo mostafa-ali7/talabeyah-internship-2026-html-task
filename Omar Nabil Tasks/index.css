@@ -2,7 +2,7 @@
     padding: 0px;
     margin: 0px;
 }
-.cart {
+.card {
     width: 50%;
     margin-inline: auto;
     min-height: 40rem;
@@ -11,7 +11,7 @@
     margin-block: 10px;
 
 }
-.cart-header {
+.card-title {
     background-color: #ced1d5;
     padding: 1rem 1.5rem;
 }
@@ -34,7 +34,7 @@
 .section-items__error__container {
     padding: 1rem 1.5rem;
 }
-.section-items__error__cart {
+.section-items__error__card {
     border: 2px solid red;
     color: red;
     display: flex;
@@ -42,10 +42,10 @@
     border-radius: 8px;
     align-items: center;
 }
-.section-items__error__cart__icon {
+.section-items__error__card__icon {
     margin-right: 1rem;
 }
-.section-items__error__cart__icon > span {
+.section-items__error__card__icon > span {
     display: inline-flex; 
     align-items: center; 
     justify-content: center; 
@@ -56,7 +56,7 @@
     font-size: 22px;  
     border-radius: 50%;
 }
-.section-items__error__cart__text > h3 {
+.section-items__error__card__text > h3 {
     margin-bottom: 0.3rem;
 }
 .section-items__retry {
