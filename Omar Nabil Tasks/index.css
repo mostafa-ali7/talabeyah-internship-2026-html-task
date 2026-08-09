@@ -1,0 +1,125 @@
+* {
+    padding: 0px;
+    margin: 0px;
+}
+.card {
+    width: 50%;
+    margin-inline: auto;
+    min-height: 40rem;
+    border: 1px solid #ced1d5;
+    border-radius: 0.5rem;
+    margin-block: 10px;
+    overflow: hidden;
+}
+.card-title {
+    background-color: #ced1d5;
+    padding: 1rem 1.5rem;
+}
+.selection-items__item {
+    margin-inline: 1.5rem;
+    padding-block: 10px;
+    border-bottom: 1px solid #c8cdd2;
+}
+.selection-items__item:last-child {
+    border-bottom: 0px;
+}
+.selection-items__item p {
+    color: #c8cdd2;
+}
+#section-items {
+    padding: 1rem 2rem;
+}
+
+/* Error */
+.section-items__error__container {
+    padding: 1rem 1.5rem;
+}
+.section-items__error__card {
+    border: 2px solid red;
+    color: red;
+    display: flex;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    align-items: center;
+}
+.section-items__error__card__icon {
+    margin-right: 1rem;
+}
+.section-items__error__card__icon > span {
+    display: inline-flex; 
+    align-items: center; 
+    justify-content: center; 
+    width: 32px; 
+    height: 32px; 
+    color: white; 
+    background-color: red; 
+    font-size: 22px;  
+    border-radius: 50%;
+}
+.section-items__error__card__text > h3 {
+    margin-bottom: 0.3rem;
+}
+.section-items__retry {
+    padding-inline: 1.5rem;
+}
+.section-items__retry__button {
+    margin-top: 0.5rem;
+    background-color: #4f46e5;
+    padding: 0.7rem 1.4rem;
+    border-radius: 6px;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* Loader */
+.section-items__loader__container {
+    padding: 1rem 1.5rem;
+}
+.section-items__loader {
+    display: flex;
+    justify-content: center;
+}
+
+@keyframes spinner {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+.section-items__loader > span {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    border: 3px solid #e5e7eb;
+    border-top: 3px solid #4f46e5;
+    border-radius: 50%;
+    animation: spinner 0.8s linear infinite;
+    margin-bottom: 0.5rem;
+}
+.section-items__loader__text {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+@keyframes loader__simulation {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+.section-items__loader__simulation > span {
+    display: inline-block;
+    height: 10px;
+    width: 70%;
+    background-color: #e6e8ec;
+    border-radius: 5px;
+    margin-bottom: 0.1rem;
+    animation: loader__simulation 0.8s ease-in-out infinite;
+}
+.section-items__loader__simulation > span:nth-child(even) {
+    width: 90%;
+    margin-bottom: 0.5rem;
+    background-color: #eef0f2;
+}
+
