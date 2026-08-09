@@ -1,11 +1,13 @@
 "use strict";
-const sectionItems = document.getElementById('section-items');
-async function getUserData() {
+function getSectionItems() {
+    const sectionItems = document.getElementById('section-items');
     if (!sectionItems) {
-        console.error("sectionItems Not found");
-        return;
+        throw new Error('section-items element not found');
     }
-    sectionItems.innerHTML = `<div class="section-items__loader__container">
+    return sectionItems;
+}
+function setCardLoader() {
+    getSectionItems().innerHTML = `<div class="section-items__loader__container">
                     <div class="section-items__loader">
                         <span></span>
                     </div>
@@ -21,32 +23,9 @@ async function getUserData() {
                         <span></span>
                     </div>
                 </div>`;
-    try {
-        const res = await fetch('https://jsonplaceholder.typicode.com/posts');
-        if (!res.ok) {
-            throw new Error(`Server Error : ${res.status}`);
-        }
-        let users = (await res.json());
-        users = users.slice(0, 5);
-        sectionItems.innerHTML = '';
-        for (let index = 0; index < users.length; index++) {
-            var h3 = document.createElement('h3');
-            h3.innerText = users[index].title.split(' ').slice(0, 4).join(' ');
-            var p = document.createElement('p');
-            p.innerText = users[index].body.split(' ').slice(0, 5).join(' ').replace(/\s+/g, ' ');
-            var div = document.createElement('div');
-            div.className = 'selection-items__item';
-            div.appendChild(h3);
-            div.appendChild(p);
-            sectionItems.appendChild(div);
-        }
-        if (users.length === 0) {
-            sectionItems.innerHTML = '<p>There are no founded items</p>';
-        }
-    }
-    catch (err) {
-        console.log(err);
-        var errorTemplate = `<div class="section-items__error__container">
+}
+function dispalyError() {
+    let errorTemplate = `<div class="section-items__error__container">
                     <div class="section-items__error__card">
                         <div class="section-items__error__card__icon">
                                 <span>!</span>
@@ -61,7 +40,45 @@ async function getUserData() {
                 <div class="section-items__retry">
                     <button class="section-items__retry__button">Retry</button>
                 </div>`;
-        sectionItems.innerHTML = errorTemplate;
+    getSectionItems().innerHTML = errorTemplate;
+}
+function titleFormatting(title) {
+    return title.split(' ').slice(0, 4).join(' ');
+}
+function bodyFormatting(body) {
+    return body.split(' ').slice(0, 5).join(' ').replace(/\s+/g, ' ');
+}
+function appendPostsToCard(postItem) {
+    let h3 = document.createElement('h3');
+    h3.innerText = titleFormatting(postItem.title);
+    let p = document.createElement('p');
+    p.innerText = bodyFormatting(postItem.body);
+    let div = document.createElement('div');
+    div.className = 'selection-items__item';
+    div.appendChild(h3);
+    div.appendChild(p);
+    getSectionItems().appendChild(div);
+}
+async function getUserData() {
+    setCardLoader();
+    try {
+        const res = await fetch('https://jsonplaceholder.typicode.com/posts');
+        if (!res.ok) {
+            throw new Error(`Server Error : ${res.status}`);
+        }
+        let users = (await res.json());
+        users = users.slice(0, 5);
+        getSectionItems().innerHTML = '';
+        for (let index = 0; index < users.length; index++) {
+            appendPostsToCard(users[index]);
+        }
+        if (users.length === 0) {
+            getSectionItems().innerHTML = '<p>There are no founded items</p>';
+        }
+    }
+    catch (err) {
+        console.log(err);
+        dispalyError();
     }
 }
 getUserData();
