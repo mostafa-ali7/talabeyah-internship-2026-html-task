@@ -32,35 +32,16 @@ const searchInput = searchInputElement;
 let currentPage = 1;
 let hasMorePosts = true;
 let isLoadingMore = false;
-let loadMoreButton: HTMLButtonElement | null = null;
 let searchDebounceTimer: number | null = null;
-let activeRequestId = 0;
 
 function renderLoading(container: HTMLElement): void {
-    const loadingState = document.createElement("div");
-    loadingState.className = "posts-page__loading";
-
-    const spinner = document.createElement("div");
-    spinner.className = "posts-page__spinner";
-    spinner.setAttribute("aria-hidden", "true");
+    container.innerHTML = "";
 
     const loadingText = document.createElement("p");
     loadingText.className = "posts-page__loading-text";
     loadingText.textContent = "Loading posts...";
 
-    const skeletonList = document.createElement("div");
-    skeletonList.className = "posts-page__skeleton-list";
-
-    for (let i = 0; i < 4; i++) {
-        const skeletonLine = document.createElement("div");
-        skeletonLine.className = "posts-page__skeleton-line";
-        skeletonList.appendChild(skeletonLine);
-    }
-
-    loadingState.append(spinner, loadingText, skeletonList);
-
-    container.innerHTML = "";
-    container.appendChild(loadingState);
+    container.appendChild(loadingText);
 }
 
 function renderError(container: HTMLElement): void {
@@ -164,27 +145,20 @@ function filterPostsByTerm(posts: Post[], searchTerm: string): Post[] {
     });
 }
 
-function getNextRequestId(): number {
-    activeRequestId += 1;
-    return activeRequestId;
-}
-
 function isSearchActive(): boolean {
     return searchInput.value.trim().length > 0;
 }
 
-function getLoadMoreButton(): HTMLButtonElement {
-    if (!loadMoreButton) {
-        loadMoreButton = document.createElement("button");
-        loadMoreButton.type = "button";
-        loadMoreButton.className = "posts-page__load-more-button";
-        loadMoreButton.textContent = "Load more";
-        loadMoreButton.addEventListener("click", () => {
-            void loadMorePosts();
-        });
-    }
-
-    return loadMoreButton;
+function createLoadMoreButton(loading = false): HTMLButtonElement {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "posts-page__load-more-button";
+    button.textContent = loading ? "Loading..." : "Load more";
+    button.disabled = loading;
+    button.addEventListener("click", () => {
+        loadMorePosts();
+    });
+    return button;
 }
 
 function renderLoadMoreButton(): void {
@@ -194,10 +168,7 @@ function renderLoadMoreButton(): void {
         return;
     }
 
-    const button = getLoadMoreButton();
-    button.disabled = false;
-    button.textContent = "Load more";
-    actionsContainer.appendChild(button);
+    actionsContainer.appendChild(createLoadMoreButton());
 }
 
 function showLoadMoreError(): void {
@@ -208,35 +179,20 @@ function showLoadMoreError(): void {
     actionsContainer.appendChild(errorText);
 }
 
-function setLoadMoreButtonLoading(loading: boolean): void {
-    const button = getLoadMoreButton();
-    button.disabled = loading;
-    button.textContent = loading ? "Loading..." : "Load more";
-}
-
 async function loadInitialPosts(): Promise<void> {
-    const requestId = getNextRequestId();
     currentPage = 1;
     hasMorePosts = true;
+    isLoadingMore = false;
     actionsContainer.innerHTML = "";
     renderLoading(postsContainer);
 
     try {
         const posts = await fetchPosts(currentPage, POSTS_PER_PAGE);
-
-        if (requestId !== activeRequestId) {
-            return;
-        }
-
         renderPosts(postsContainer, posts, false);
         hasMorePosts = posts.length === POSTS_PER_PAGE;
-        currentPage += 1;
+        currentPage = 2;
         renderLoadMoreButton();
     } catch (error) {
-        if (requestId !== activeRequestId) {
-            return;
-        }
-
         renderError(postsContainer);
         actionsContainer.innerHTML = "";
         console.error(error);
@@ -248,55 +204,37 @@ async function loadMorePosts(): Promise<void> {
         return;
     }
 
-    const requestId = getNextRequestId();
     isLoadingMore = true;
     actionsContainer.innerHTML = "";
-    setLoadMoreButtonLoading(true);
-    actionsContainer.appendChild(getLoadMoreButton());
+    actionsContainer.appendChild(createLoadMoreButton(true));
 
     try {
         const posts = await fetchPosts(currentPage, POSTS_PER_PAGE);
-
-        if (requestId !== activeRequestId) {
-            return;
-        }
-
         renderPosts(postsContainer, posts, true);
-
         hasMorePosts = posts.length === POSTS_PER_PAGE;
 
         if (hasMorePosts) {
             currentPage += 1;
         }
-
-        renderLoadMoreButton();
     } catch (error) {
-        if (requestId !== activeRequestId) {
-            return;
-        }
-
-        setLoadMoreButtonLoading(false);
-        actionsContainer.appendChild(getLoadMoreButton());
+        renderLoadMoreButton();
         showLoadMoreError();
         console.error(error);
-    } finally {
         isLoadingMore = false;
+        return;
     }
+
+    isLoadingMore = false;
+    renderLoadMoreButton();
 }
 
 async function searchPosts(searchTerm: string): Promise<void> {
-    const requestId = getNextRequestId();
     actionsContainer.innerHTML = "";
     hasMorePosts = false;
     renderLoading(postsContainer);
 
     try {
         const posts = await fetchAllPosts();
-
-        if (requestId !== activeRequestId) {
-            return;
-        }
-
         const filteredPosts = filterPostsByTerm(posts, searchTerm);
 
         if (filteredPosts.length === 0) {
@@ -306,10 +244,6 @@ async function searchPosts(searchTerm: string): Promise<void> {
 
         renderPosts(postsContainer, filteredPosts, false);
     } catch (error) {
-        if (requestId !== activeRequestId) {
-            return;
-        }
-
         renderError(postsContainer);
         console.error(error);
     }
@@ -324,12 +258,12 @@ searchInput.addEventListener("input", () => {
         const searchTerm = searchInput.value.trim();
 
         if (searchTerm.length === 0) {
-            void loadInitialPosts();
+            loadInitialPosts();
             return;
         }
 
-        void searchPosts(searchTerm);
+        searchPosts(searchTerm);
     }, SEARCH_DEBOUNCE_MS);
 });
 
-void loadInitialPosts();
+loadInitialPosts();
