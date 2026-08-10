@@ -2,6 +2,10 @@
 const postsAreaBody = document.getElementById("posts-area__body");
 viewPosts();
 function viewPosts() {
+    postsAreaBody.innerHTML = ` <div class="loading">
+                                    <div class="loader"></div>
+                                    <p>Loading posts ...</p>
+                                </div>`;
     getPosts()
         .then((posts) => {
         postsAreaBody.innerHTML = "";
@@ -26,13 +30,7 @@ function viewPosts() {
                                 <button id="retry-btn">Retry</button>
                                 `;
         const retryBtn = document.getElementById("retry-btn");
-        retryBtn.addEventListener('click', () => {
-            postsAreaBody.innerHTML = ` <div class="loading">
-                                            <div class="loader"></div>
-                                            <p>Loading posts ...</p>
-                                        </div>`;
-            viewPosts();
-        });
+        retryBtn.addEventListener('click', () => viewPosts());
     });
 }
 async function getPosts() {
