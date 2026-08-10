@@ -1,17 +1,17 @@
 "use strict";
-const postsAreaBody = document.getElementById("posts-area__body");
+const cardBody = document.getElementById("card__body");
 viewPosts();
 function viewPosts() {
-    postsAreaBody.innerHTML = ` <div class="loading">
+    cardBody.innerHTML = ` <div class="loading">
                                     <div class="loader"></div>
                                     <p>Loading posts ...</p>
                                 </div>`;
     getPosts()
         .then((posts) => {
-        postsAreaBody.innerHTML = "";
+        cardBody.innerHTML = "";
         posts = posts;
         posts?.forEach((post) => {
-            postsAreaBody.innerHTML += `<article class="post">
+            cardBody.innerHTML += `<article class="post">
                 <h2 class="post__title">${post.title}</h2>
                 <p class="post__body">${post.body}</p>
                 <hr class="post__breakline">
@@ -19,7 +19,7 @@ function viewPosts() {
         });
     })
         .catch(() => {
-        postsAreaBody.innerHTML = ` <article class="post post__failure">
+        cardBody.innerHTML = ` <article class="post post__failure">
                                     <div class="post__left-content"><img class="post__danger-icon" src="images/179386.png"></div>
                                     <div class="post__right-content">
                                         <h2 class="post__title">Something went wrong</h2>
